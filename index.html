@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💰 Мотивація Каунтер</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="app-container">
+      <header class="header">
+        <h1 class="title">
+          <span class="title-icon">💸</span>
+          MONEY COUNTER
+          <span class="title-icon">💸</span>
+        </h1>
+        <p class="subtitle">Дивись як капають гроші в реальному часі</p>
+      </header>
+
+      <div class="setup-panel" id="setupPanel">
+        <div class="input-group">
+          <label for="salaryInput">Місячна зарплата</label>
+          <div class="currency-toggle">
+            <button class="currency-btn active" data-currency="UAH" id="btnUAH">
+              ₴ UAH
+            </button>
+            <button class="currency-btn" data-currency="EUR" id="btnEUR">
+              € EUR
+            </button>
+          </div>
+          <div class="input-wrapper">
+            <span class="input-icon" id="inputCurrencyIcon">₴</span>
+            <input
+              type="number"
+              id="salaryInput"
+              placeholder="Наприклад: 30000"
+              min="1"
+            />
+          </div>
+          <div class="convert-hint hidden" id="convertHint">
+            ≈ <span id="convertedPreview">₴0</span> за курсом
+            <span id="rateDisplay">завантаження...</span>
+          </div>
+        </div>
+
+        <div class="schedule-info">
+          <div class="schedule-badge">
+            <span class="badge-icon">💱</span>
+            <span id="rateStatus" class="loading"
+              >Курс НБУ: завантажується...</span
+            >
+          </div>
+        </div>
+        <div class="schedule-info">
+          <div class="schedule-badge">
+            <span class="badge-icon">🕐</span>
+            <span>Графік: 2/2</span>
+          </div>
+          <div class="schedule-badge">
+            <span class="badge-icon">☀️</span>
+            <span>Зміна: 08:00 — 20:00</span>
+          </div>
+        </div>
+
+        <button class="btn-start" id="startBtn" disabled>
+          <span class="btn-text">СТАРТ</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+
+      <div class="counter-panel hidden" id="counterPanel">
+        <div class="status-bar">
+          <div class="status-item" id="statusIndicator">
+            <span class="status-dot working"></span>
+            <span class="status-text">Ви зараз працюєте</span>
+          </div>
+          <div class="status-item">
+            <span class="clock-icon">🕐</span>
+            <span id="currentTime">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="earnings-display" id="earningsDisplay">
+          <div class="earnings-label">Ви заробили сьогодні</div>
+          <div class="earnings-amount" id="earningsAmount">
+            <span class="currency">₴</span>
+            <span class="amount" id="amountValue">0.00</span>
+          </div>
+          <div class="earnings-amount-secondary hidden" id="earningsSecondary">
+            <span class="currency-secondary">€</span>
+            <span class="amount-secondary" id="amountValueEur">0.00</span>
+          </div>
+          <div class="earnings-per-sec" id="perSecond">+₴0.00 / сек</div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text" id="progressText">0%</div>
+          </div>
+          <div class="progress-labels">
+            <span>08:00</span>
+            <span>20:00</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value" id="dailyRate">₴0</div>
+            <div class="stat-label">За зміну</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-value" id="hourlyRate">₴0</div>
+            <div class="stat-label">За годину</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-value" id="minuteRate">₴0</div>
+            <div class="stat-label">За хвилину</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-value" id="monthlyDisplay">₴0</div>
+            <div class="stat-label">За місяць</div>
+          </div>
+        </div>
+
+        <div class="milestone-popup hidden" id="milestonePopup">
+          <div class="milestone-content">
+            <div class="milestone-emoji">🎉</div>
+            <div class="milestone-text" id="milestoneText">
+              Ви заробили ₴100!
+            </div>
+            <div class="milestone-confetti" id="confettiContainer"></div>
+          </div>
+        </div>
+
+        <button class="btn-reset" id="resetBtn">
+          <span>↩ Скинути</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="coin-container" id="coinContainer"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
